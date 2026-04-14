@@ -1,0 +1,62 @@
+app:
+  name: "PostureAI Coach"
+  log_dir: "./logs"
+
+camera:
+  index: 0
+  show_preview: false
+  width: 1280
+  height: 720
+  warmup_frames: 5
+
+schedule:
+  posture_check_interval_sec: 5
+  bad_posture_duration_threshold_sec: 30
+  ollama_retry_interval_sec: 5
+
+thresholds:
+  posture:
+    neck_angle_deg: 35.0
+    torso_angle_deg: 15.0
+    forward_lean_deg: 30.0
+  detection:
+    min_visibility_sum: 1.5
+    min_detection_confidence: 0.5
+    model_complexity: 1
+
+ollama:
+  enabled: true
+  model: "qwen:latest"
+  url: "http://localhost:11434/api/generate"
+  timeout_sec: 45
+  temperature: 0.2
+  max_message_words: 20
+  use_as_second_opinion: false
+
+notifications:
+  enabled: true
+  mode: "alert"
+  title: "Posture reminder"
+  subtitle: "Posture Monitor"
+  message: "Your posture has been off for about 1 minute. Sit upright and relax your shoulders."
+  sound_name: "Glass"
+  cooldown_sec: 60
+  stay_visible: true
+  alert_icon: "warning"
+  speak: false
+  speak_voice: ""
+
+calibration:
+  enabled: false
+  sample_count: 6
+  interval_sec: 5
+  neck_margin_deg: 6.0
+  torso_margin_deg: 4.0
+  forward_lean_margin_deg: 5.0
+
+stretch:
+  enabled: true
+  interval_min: 10
+  history_size: 5
+  use_llm: true
+  speak_steps: false
